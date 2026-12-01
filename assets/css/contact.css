@@ -73,6 +73,10 @@
     overflow-wrap: anywhere;
 }
 
+.contact-item small {
+    display: block;
+}
+
 .contact-link:hover,
 .contact-link:focus-visible {
     color: var(--contact-accent);
@@ -145,6 +149,19 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+}
+
+.contact-form .checkbox {
+    flex-direction: row;
+    align-items: flex-start;
+    color: var(--white);
+    line-height: 1.55;
+}
+
+.contact-form .checkbox input {
+    width: auto;
+    margin-top: 0.3rem;
+    accent-color: var(--brand-teal-pastel);
 }
 
 .privacy-link {

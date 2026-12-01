@@ -23,35 +23,25 @@
     align-items: center;
 }
 
-.theme-switcher {
-    display: inline-flex;
-    align-items: center;
-}
-
-.theme-switcher-select {
-    height: 40px;
-    min-width: 140px;
-    padding: 0 0.9rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.18);
+.nav-cta .btn-appointment,
+.nav.scrolled .nav-cta .btn-appointment {
+    padding: 0.7rem 1.25rem;
+    background: var(--brand-teal);
     color: var(--white);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(11, 110, 105, 0.24);
 }
 
-.nav.scrolled .theme-switcher-select {
-    color: var(--nav-scrolled-link);
-    background: var(--nav-scrolled-switcher-bg);
-    border-color: var(--nav-scrolled-switcher-border);
+.nav-cta .btn-appointment:hover,
+.nav-cta .btn-appointment:focus-visible,
+.nav.scrolled .nav-cta .btn-appointment:hover,
+.nav.scrolled .nav-cta .btn-appointment:focus-visible {
+    background: var(--brand-blue-deep);
+    color: var(--white);
 }
 
-.theme-switcher-select:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.7);
-    outline-offset: 2px;
+.nav-mobile-appointment {
+    display: none;
 }
 
 .nav {
@@ -193,7 +183,7 @@
     transform: translateY(-6px) rotate(-45deg);
 }
 
-@media(max-width:768px) {
+@media(max-width:960px) {
     .nav {
         gap: 0.75rem;
         padding: 0.85rem 1rem;
@@ -242,15 +232,13 @@
         display: none;
     }
 
-    .theme-switcher-select {
-        min-width: 118px;
-        height: 38px;
-        font-size: 0.8rem;
+    .nav-cta {
+        display: none;
     }
 
     .nav-links {
         position: fixed;
-        top: 70px;
+        top: 76px;
         right: 1rem;
         height: auto;
         min-height: 0;
@@ -272,6 +260,16 @@
         pointer-events: none;
         transition: opacity 0.25s ease, transform 0.25s ease;
         z-index: 1002;
+    }
+
+    .nav-links .nav-mobile-appointment {
+        display: block;
+        margin-top: 0.45rem;
+        padding: 0.85rem 1rem;
+        border-radius: 14px;
+        background: var(--brand-teal);
+        color: var(--white);
+        text-align: center;
     }
 
     .nav.nav-open .nav-links {

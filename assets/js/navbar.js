@@ -31,7 +31,7 @@ if (nav) {
 }
 
 window.addEventListener("resize", () => {
-    if (window.innerWidth > 768 && nav) {
+    if (window.innerWidth > 960 && nav) {
         setMenuOpen(false);
     }
 });
