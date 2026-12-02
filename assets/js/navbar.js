@@ -1,12 +1,14 @@
 // Menu mobile toggle
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".nav");
+const navbar = document.getElementById("mainNav");
+const body = document.body;
 
 function setMenuOpen(isOpen) {
     if (!nav) return;
 
     nav.classList.toggle("nav-open", isOpen);
-    document.body.classList.toggle("menu-open", isOpen);
+    body.classList.toggle("menu-open", isOpen);
 
     if (navToggle) {
         navToggle.setAttribute("aria-expanded", String(isOpen));
@@ -21,7 +23,6 @@ if (navToggle && nav) {
 }
 
 
-// Fecha menu ao clicar em links internos
 if (nav) {
     nav.querySelectorAll("a[href^='#']").forEach((link) => {
         link.addEventListener("click", () => {
@@ -31,15 +32,10 @@ if (nav) {
 }
 
 window.addEventListener("resize", () => {
-    if (window.innerWidth > 960 && nav) {
+    if (window.innerWidth > 960) {
         setMenuOpen(false);
     }
 });
-
-//
-
-// navbar scroll
-const navbar = document.getElementById("mainNav");
 
 window.addEventListener("scroll", () => {
     if (!navbar) return;
